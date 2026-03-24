@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Underwriter Dashboard - Star Protect Vehicle</title>
+    <link rel="stylesheet" href="user.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <h2>Underwriter Menu</h2>
+            <p>Welcome, <span id="current-user"></span></p>
+            <ul>
+                <li><button onclick="showSection('section-create')">Create New Policy</button></li>
+                <li><button onclick="showSection('section-view-all'); loadPoliciesTable();">View All Policies</button></li>
+                <li><button class="logout-btn" onclick="logout()">Logout</button></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <h1>Underwriter Dashboard</h1>
+            <div id="message" class="toast-message"></div>
+
+            <!-- 1. Create New Vehicle Insurance Policy -->
+            <section id="section-create" class="content-section">
+                <h2>New Vehicle Insurance Policy</h2>
+                <form id="policy-form" onsubmit="createPolicy(event)">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pol-veh-no">Vehicle No (Max 10 chars)</label>
+                            <input type="text" id="pol-veh-no" maxlength="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pol-veh-type">Vehicle Type</label>
+                            <select id="pol-veh-type" required>
+                                <option value="2-wheeler">2-wheeler</option>
+                                <option value="4-wheeler">4-wheeler</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pol-cust-name">Customer Name (Max 50 chars)</label>
+                        <input type="text" id="pol-cust-name" maxlength="50" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pol-engine-no">Engine No (Integer)</label>
+                            <input type="number" id="pol-engine-no" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pol-chassis-no">Chassis No (Integer)</label>
+                            <input type="number" id="pol-chassis-no" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pol-phone">Phone No (10 digits)</label>
+                            <input type="text" id="pol-phone" pattern="\d{10}" title="Must be exactly 10 digits" maxlength="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pol-premium">Premium Amount</label>
+                            <input type="number" id="pol-premium" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pol-type">Insurance Type</label>
+                        <select id="pol-type" required>
+                            <option value="Full Insurance">Full Insurance</option>
+                            <option value="ThirdParty">ThirdParty</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pol-from">From Date</label>
+                            <input type="date" id="pol-from" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pol-to">To Date</label>
+                            <input type="date" id="pol-to" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pol-uw-id">Underwriter ID (Auto-captured)</label>
+                        <input type="text" id="pol-uw-id" readonly required>
+                    </div>
+
+                    <button type="submit">Create Policy</button>
+                </form>
+            </section>
+
+            <!-- 2. View All Policies -->
+            <section id="section-view-all" class="content-section hidden">
+                <h2>All Vehicle Insurance Policies</h2>
+                <table id="policies-table">
+                    <thead>
+                        <tr>
+                            <th>Vehicle No</th>
+                            <th>Customer</th>
+                            <th>Type</th>
+                            <th>Premium</th>
+                            <th>Valid Till</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Rows injected via JS -->
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="user.js"></script>
+</body>
+</html>

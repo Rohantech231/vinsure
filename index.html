@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Protect Vehicle - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <h1>Star Protect Vehicle</h1>
+        
+        <div class="tab-buttons">
+            <button id="tab-admin" class="active" onclick="switchTab('admin')">Admin Login</button>
+            <button id="tab-underwriter" onclick="switchTab('underwriter')">Underwriter Login</button>
+        </div>
+
+        <!-- Admin Login Form -->
+        <form id="form-admin" onsubmit="handleAdminLogin(event)">
+            <h2>Admin Login</h2>
+            <div class="input-group">
+                <label for="admin-id">User ID (admin)</label>
+                <input type="text" id="admin-id" required>
+            </div>
+            <div class="input-group">
+                <label for="admin-password">Password (admin123)</label>
+                <input type="password" id="admin-password" required>
+            </div>
+            <div id="admin-error" class="error-text"></div>
+            <button type="submit" class="btn-submit">Login as Admin</button>
+        </form>
+
+        <!-- Underwriter Login Form -->
+        <form id="form-underwriter" class="hidden" onsubmit="handleUnderwriterLogin(event)">
+            <h2>Underwriter Login</h2>
+            <div class="input-group">
+                <label for="uw-id">Underwriter ID</label>
+                <input type="text" id="uw-id" required>
+            </div>
+            <div class="input-group">
+                <label for="uw-password">Password</label>
+                <input type="password" id="uw-password" required>
+            </div>
+            <div id="uw-error" class="error-text"></div>
+            <button type="submit" class="btn-submit">Login as Underwriter</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

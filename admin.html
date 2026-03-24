@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Star Protect Vehicle</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <h2>Admin Menu</h2>
+            <ul>
+                <li><button onclick="showSection('section-register')">Register Underwriter</button></li>
+                <li><button onclick="showSection('section-search')">Search Underwriter</button></li>
+                <li><button onclick="showSection('section-update')">Update Password</button></li>
+                <li><button onclick="showSection('section-delete')">Delete Underwriter</button></li>
+                <li><button onclick="showSection('section-view-all'); loadUnderwritersTable()">View All</button></li>
+                <li><button class="logout-btn" onclick="logout()">Logout</button></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <h1>Admin Dashboard</h1>
+            <div id="message" class="toast-message"></div>
+
+            <!-- 1. Register Underwriter -->
+            <section id="section-register" class="content-section">
+                <h2>Register Underwriter</h2>
+                <form onsubmit="registerUnderwriter(event)">
+                    <div class="form-group">
+                        <label for="reg-id">Underwriter ID</label>
+                        <input type="text" id="reg-id" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-name">Name (Max 50 chars)</label>
+                        <input type="text" id="reg-name" maxlength="50" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-dob">DOB</label>
+                        <input type="date" id="reg-dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-joining">Joining Date</label>
+                        <input type="date" id="reg-joining" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Default Password (min 1 special char & alphanumeric)</label>
+                        <input type="text" id="reg-password" required pattern="(?=.*[A-Za-z0-9])(?=.*[^A-Za-z0-9]).+" title="Must contain alphanumeric and at least one special character.">
+                    </div>
+                    <button type="submit">Create Underwriter</button>
+                </form>
+            </section>
+
+            <!-- 2. Search Underwriter -->
+            <section id="section-search" class="content-section hidden">
+                <h2>Search Underwriter by ID</h2>
+                <div class="form-group">
+                    <label for="search-id">Enter Underwriter ID</label>
+                    <input type="text" id="search-id">
+                    <button type="button" onclick="searchUnderwriter()">Search</button>
+                </div>
+                <!-- Search Result Div -->
+                <div id="search-result" class="result-box hidden">
+                    <p><strong>Name:</strong> <span id="res-name"></span></p>
+                    <p><strong>DOB:</strong> <span id="res-dob"></span></p>
+                    <p><strong>Joining Date:</strong> <span id="res-joining"></span></p>
+                </div>
+            </section>
+
+            <!-- 3. Update Underwriter Password -->
+            <section id="section-update" class="content-section hidden">
+                <h2>Update Underwriter Password</h2>
+                <form onsubmit="updatePassword(event)">
+                    <div class="form-group">
+                        <label for="upd-id">Underwriter ID</label>
+                        <input type="text" id="upd-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="upd-new-pwd">New Password</label>
+                        <input type="text" id="upd-new-pwd" required>
+                    </div>
+                    <button type="submit">Update Password</button>
+                </form>
+            </section>
+
+            <!-- 4. Delete Underwriter -->
+            <section id="section-delete" class="content-section hidden">
+                <h2>Delete Underwriter by ID</h2>
+                <form onsubmit="deleteUnderwriter(event)">
+                    <div class="form-group">
+                        <label for="del-id">Underwriter ID to Delete</label>
+                        <input type="text" id="del-id" required>
+                    </div>
+                    <button type="submit" style="background-color: #dc3545;">Delete</button>
+                </form>
+            </section>
+
+            <!-- 5. View All Underwriters -->
+            <section id="section-view-all" class="content-section hidden">
+                <h2>All Underwriters</h2>
+                <table id="underwriters-table">
+                    <thead>
+                        <tr>
+                            <th>Underwriter ID</th>
+                            <th>Name</th>
+                            <th>DOB</th>
+                            <th>Joining Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Rows injected via JS -->
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
